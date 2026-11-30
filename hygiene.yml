@@ -1,0 +1,52 @@
+# hygiene.yml — Estándar de higiene de repositorio (NOIACORE / PVC-U)
+# Copiar a la raíz de cada repositorio como hygiene.yml
+
+version: 1
+standard: NOIACORE / PVC-U
+
+offline_first:
+  enabled: true
+  no_external_cdn_unless_strictly_necessary: true
+
+branch_protection:
+  branches:
+    - main
+    - production
+  require_passing_ci_cd: true
+  products:
+    - nexus-os
+    - heyduck
+    - fazluiz3d-ecosystem
+
+code_quality:
+  refactor_single_file_html_js: true
+  modular_structure: true
+  allowed_frameworks:
+    - React
+    - Next.js
+    - Vanilla ES6 modules
+
+ai_integration:
+  use_unified_env_vars: true
+  approved_providers:
+    - Alibaba/Qwen
+    - OpenRouter
+    - Groq
+    - DeepSeek
+    - NVIDIA NIM
+
+security:
+  secrets_scan:
+    tool: gitleaks
+    frequency: per_commit
+  no_plaintext_secrets: true
+  rotate_exposed_keys: true
+
+documentation:
+  language_hierarchy:
+    - Português
+    - Español
+    - English
+    - Català
+
+cursor_rules_path: .cursor/rules/hygiene.mdc
