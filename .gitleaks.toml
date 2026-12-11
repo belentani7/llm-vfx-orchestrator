@@ -29,3 +29,18 @@ description = "Permitir placeholders en docs y tests"
 paths = ['''docs/.*''', '''tests/.*''']
 regexes = ['''sk-TU_API_KEY_AQUI''', '''sk-reemplazar-con-tu-clave''', '''sk-test_''']
 
+# Allowlist: localStorage keys (not credentials)
+[[allowlists]]
+description = "Identificadores públicos de localStorage da aplicação (não são credenciais)"
+regexTarget = "secret"
+regexes = [
+  '''^belentani-gems-v1$''',
+  '''^belentani\.omega\.v2$''',
+  '''^belentani-judas-ritual-v1$''',
+  '''^belentani:judas:ritual:v1$''',
+  '''^belentani-cv-studio:cv:v[0-9]+$''',
+  '''^manosabiertas\.ruta\.v1$''',
+  '''^manosabiertas:ruta:v1$''',
+  '''^belentani:omega:v2$'''
+]
+
