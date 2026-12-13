@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404 · Página no encontrada · LLM VFX Orchestrator</title>
@@ -45,6 +46,17 @@
     footer.site { border-top: 1px solid var(--border); background: var(--surface); padding-block: 1.5rem; color: var(--muted); font-size: .86rem; }
     footer.site a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .35rem; text-decoration: none; }
   </style>
+  <style>
+/* front_engine: respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>

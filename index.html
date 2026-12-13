@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LLM VFX Orchestrator — Shot Planning, Continuity &amp; ComfyUI Closed-Loop Pipeline</title>
@@ -440,6 +441,17 @@
       .stats-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <style>
+/* front_engine: respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 <body>
   <a class="skip-nav" href="#main-content">Skip to main content</a>

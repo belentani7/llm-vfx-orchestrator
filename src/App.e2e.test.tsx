@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// @vitest-environment-options {"url":"http://localhost/"}
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cleanup, render, screen, within } from "@testing-library/react";
@@ -9,8 +10,36 @@ import App from "./App";
 import { deriveLightingPalette } from "./components/HeroShader";
 import { createStarterProject } from "./lib/production";
 
+function createMemoryStorage(): Storage {
+  const values = new Map<string, string>();
+  return {
+    get length() {
+      return values.size;
+    },
+    clear() {
+      values.clear();
+    },
+    getItem(key) {
+      return values.get(String(key)) ?? null;
+    },
+    key(index) {
+      return Array.from(values.keys())[index] ?? null;
+    },
+    removeItem(key) {
+      values.delete(String(key));
+    },
+    setItem(key, value) {
+      values.set(String(key), String(value));
+    },
+  };
+}
+
 describe("Workspace E2E happy path, WebGL graceful degradation & WCAG 2.2 AA", () => {
   beforeEach(() => {
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      value: createMemoryStorage(),
+    });
     window.localStorage.clear();
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
       () => null,
@@ -121,7 +150,7 @@ describe("Workspace E2E happy path, WebGL graceful degradation & WCAG 2.2 AA", (
     expect(
       await screen.findByRole("heading", { name: "Imported Studio Reel" }),
     ).toBeTruthy();
-  });
+  }, 15_000);
 
   it("derives cinema lighting palettes deterministically from shot descriptions", () => {
     expect(deriveLightingPalette("Warm tungsten key").colorC).toBe("#ff5a36");

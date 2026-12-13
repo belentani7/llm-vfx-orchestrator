@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BELENTANI // IMMERSE · LLM VFX Orchestrator</title>
@@ -45,6 +46,17 @@
     footer.site { position: relative; z-index: 20; border-top: 1px solid var(--border); background: var(--surface); padding: 1rem 1.5rem; font-size: .85rem; color: var(--muted); text-align: center; }
     footer.site a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .35rem; text-decoration: none; }
   </style>
+  <style>
+/* front_engine: respeta preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
