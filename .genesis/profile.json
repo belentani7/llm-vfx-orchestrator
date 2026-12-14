@@ -1,0 +1,228 @@
+{
+  "schema": 2,
+  "repository": "llm-vfx-orchestrator",
+  "profiles": [
+    "web",
+    "python"
+  ],
+  "tracked_files": 207,
+  "tracked_bytes": 977780,
+  "physical_source_lines": 14890,
+  "source_line_target": 3000,
+  "line_count_note": "physical lines, not quality; may include generated code",
+  "formats": {
+    "other": 14,
+    "text": 113,
+    "web": 46,
+    "image": 3,
+    "python": 31
+  },
+  "bytes_by_category": {
+    "other": 4421,
+    "text": 391232,
+    "web": 318996,
+    "image": 1617,
+    "python": 261514
+  },
+  "policy": {
+    "web": {
+      "transfer": [
+        "brotli",
+        "gzip"
+      ],
+      "graphics": [
+        "GLB",
+        "KTX2",
+        "Meshopt",
+        "Draco"
+      ],
+      "image": [
+        "AVIF",
+        "WebP"
+      ],
+      "audio": [
+        "Opus",
+        "AAC"
+      ],
+      "video": [
+        "AV1",
+        "H264"
+      ],
+      "fonts": [
+        "WOFF2"
+      ],
+      "loading": "lazy; WebGL2 fallback for compatible WebGPU scenes"
+    },
+    "data": {
+      "transaction": "SQLite or PostgreSQL",
+      "analytics": "DuckDB / Parquet / Arrow",
+      "vector": "pgvector, FAISS or LanceDB",
+      "objects": "SHA-256 content address; preserve originals"
+    },
+    "compute": {
+      "python": "pyproject.toml and lockfile; compatible interpreter",
+      "gpu": "optional; CPU fallback",
+      "wasm": "only where benchmarked",
+      "mcp": "version-negotiated stdio/HTTP, least privilege, no secrets in config"
+    },
+    "audio": {
+      "master": "WAV or FLAC lossless; preserve sample rate and depth",
+      "web": "Opus/AAC derivative",
+      "features": "waveform, mel, chroma, LUFS, embeddings; binary/columnar"
+    },
+    "ai": {
+      "models": "prefer safetensors/GGUF/ONNX where compatible",
+      "untrusted_pickle": "deny",
+      "network": "explicit permission"
+    },
+    "security": {
+      "auth": "least privilege",
+      "secrets": "exclude from manifests",
+      "deploy": "test before release",
+      "delete": "explicit authorization"
+    }
+  },
+  "budgets": {
+    "initial_web_bytes": 3000000,
+    "texture_max_mobile": 2048,
+    "repo_source_lines_target": 3000,
+    "inflate_lines": false
+  },
+  "validation": "profile and index only; runtime migration requires project tests",
+  "generated_by": "genesis_apply",
+  "workstation": {
+    "captured": "2026-12-14",
+    "os": "Windows 11 Pro (build 26200)",
+    "cpu": {
+      "model": "Intel Core i7-8665U",
+      "cores": 4,
+      "threads": 8
+    },
+    "memory_gb": 15.8,
+    "gpu": {
+      "model": "Intel UHD Graphics 620",
+      "class": "integrated",
+      "practical_vram_budget": "conservative"
+    },
+    "storage": {
+      "free_gb": 9.8,
+      "policy": "avoid heavyweight local models, duplicate builds and unbounded caches"
+    },
+    "toolchain": {
+      "python": "3.12.15",
+      "node": "26.12.1",
+      "git": "2.56.1"
+    },
+    "execution": {
+      "local": "orchestration, static builds, tests and lightweight data work",
+      "heavy_gpu": "remote or on-demand only; never assumed",
+      "web_rendering": "WebGL2 baseline; WebGPU progressive enhancement; accessible non-3D fallback"
+    },
+    "webgl_budget": {
+      "texture_max_px": 2048,
+      "visible_triangles_target": 150000,
+      "draw_calls_target": 100,
+      "asset_policy": "GLB plus Meshopt/Draco and KTX2 where 3D is justified"
+    },
+    "media_policy": {
+      "masters": "preserve lossless originals",
+      "web_audio": "derived Opus/AAC only",
+      "web_images": "AVIF/WebP derivatives; lazy load"
+    }
+  },
+  "animation": {
+    "default": "CSS or Web Animations API for lightweight UI motion",
+    "timeline": "adopt GSAP or Framer Motion only when already present or the interaction warrants it",
+    "accessibility": "honor prefers-reduced-motion; never make motion the sole way to understand or operate a page"
+  },
+  "react_3d": {
+    "applications": [
+      {
+        "manifest": "package.json",
+        "package": "llm-vfx-orchestrator",
+        "detected": [
+          "react"
+        ]
+      }
+    ],
+    "policy": {
+      "javascript": {
+        "baseline": "ESM and TypeScript where the repository already uses TypeScript; component boundaries and lazy routes",
+        "compatibility": "evergreen browsers; no browser-specific feature as a hard dependency"
+      },
+      "react": {
+        "adopt": "only in React/Next repositories already tracked in the project; preserve the current router and build tool",
+        "rendering": "dynamic import and route/component code splitting for non-critical visual experiences"
+      },
+      "animation": {
+        "ui": "CSS or Web Animations API for small interactions",
+        "timeline": "GSAP or Framer Motion only where already present or justified by an interaction; respect prefers-reduced-motion"
+      },
+      "three_d": {
+        "baseline": "WebGL2 with a functional non-3D, keyboard-accessible fallback",
+        "enhancement": "WebGPU only behind capability detection",
+        "react": "React Three Fiber/Three.js only for React projects where an immersive scene is materially useful",
+        "performance": {
+          "texture_max_px": 2048,
+          "visible_triangles_target": 150000,
+          "draw_calls_target": 100,
+          "loading": "lazy, progressive, abortable; pause when tab is hidden",
+          "assets": "GLB + Meshopt/Draco and KTX2 where justified"
+        }
+      }
+    }
+  },
+  "gk_extension": {
+    "gk_sha256": "65bd40b206fbdea3a6a59d4f06c60d7d057759ed9107bd5c8b722c08ad1ebf3a",
+    "gk_lines": 150,
+    "web": true,
+    "react": true,
+    "java": false,
+    "three": false,
+    "webgl": "2 baseline, progressive WebGPU",
+    "motion": "reduced-motion, visible-only, transform animation",
+    "java_policy": "maximise only in JVM repositories; preserve the existing Maven/Gradle build and JDK; no forced migration of JS frontends",
+    "security": "no credentials, no new network permissions",
+    "assets": "GLB/KTX2, AVIF/WebP, audio derivatives only",
+    "data": "SQLite/PostgreSQL transactional, Arrow/Parquet analytical",
+    "visual_reference_policy": "BELENTANI WebGL skill: Three.js, GSAP, postprocessing, Drei/R3F when applicable, LYGIA and tsparticles only when justified; adaptive quality and reduced motion; preserve individual project identities",
+    "prior_sources": [
+      {
+        "sha256": "f4e23886ada908ab3b9065832426aa9e1e5c78436ad567e228d2fd0ada09c30b",
+        "lines": 3164
+      }
+    ],
+    "modern_stack": {
+      "verified": "2026-12-14",
+      "source": "registry.npmjs.org latest + local toolchain",
+      "node_lts": "26.15.0",
+      "node_local": "26.12.1",
+      "npm": {
+        "three": "0.187.0",
+        "gsap": "3.15.1",
+        "postprocessing": "6.39.6",
+        "@react-three/fiber": "9.8.2",
+        "@react-three/drei": "10.7.9",
+        "@react-three/postprocessing": "3.2.2",
+        "@tsparticles/engine": "4.6.0",
+        "react": "19.3.1",
+        "vite": "8.4.3",
+        "typescript": "7.0.2",
+        "next": "16.5.1"
+      },
+      "java": {
+        "jdk": "21.0.13",
+        "maven": "3.10.2",
+        "policy": "JDK 21 LTS; records, pattern matching and streams where they reduce allocation"
+      },
+      "gpu": "Intel UHD 620: WebGL2 baseline, WebGPU behind capability detection"
+    },
+    "stack_policy": {
+      "java": "maximise only in JVM repositories; preserve the existing Maven/Gradle build and JDK; no forced migration of JS frontends",
+      "three_d": "WebGL2 baseline with an accessible non-3D fallback; WebGPU progressive; GLB + KTX2/Meshopt; dpr <= 1.5 with hysteresis on UHD 620",
+      "animation": "CSS/Web Animations for UI; GSAP 3.15.1 or Framer Motion only where already present or materially useful; prefers-reduced-motion mandatory",
+      "react": "React 19 only in repositories already using React; preserve the current router and build tool",
+      "visual": "BELENTANI HYPERGL: optical glass, chromatic aberration, cosmic particles, volumetric neon; never generic SaaS layouts; per-project identity preserved"
+    }
+  }
+}
