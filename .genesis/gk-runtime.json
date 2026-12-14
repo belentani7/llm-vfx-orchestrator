@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "repository": "llm-vfx-orchestrator",
+  "source": "gk.txt",
+  "source_sha256": "f4e23886ada908ab3b9065832426aa9e1e5c78436ad567e228d2fd0ada09c30b",
+  "roles": [
+    "web",
+    "python"
+  ],
+  "tracked_media": {
+    "graphics": {
+      "files": 0,
+      "bytes": 0
+    },
+    "audio": {
+      "files": 0,
+      "bytes": 0
+    },
+    "data": {
+      "files": 0,
+      "bytes": 0
+    },
+    "images": {
+      "files": 3,
+      "bytes": 1617
+    },
+    "video": {
+      "files": 0,
+      "bytes": 0
+    }
+  },
+  "policy": {
+    "integrity": "SHA-256; preserve originals",
+    "security": "least privilege; do not export credentials",
+    "web": {
+      "graphics": "WebGL2; optional WebGPU with compatible fallback",
+      "textures": "GLB / KTX2 / Meshopt",
+      "audio": "Web Audio / HRTF / AudioWorklet when supported",
+      "delivery": "lazy assets; Brotli/gzip; offline only when designed",
+      "initial_render_max_pixels": 2073600
+    },
+    "java": null,
+    "python": {
+      "packaging": "pyproject and locked compatible dependencies",
+      "data": "Parquet/Arrow/DuckDB as appropriate"
+    }
+  }
+}
