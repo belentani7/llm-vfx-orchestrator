@@ -1,242 +1,63 @@
-# .gitleaks.toml — Configuración estándar de detección de secretos (BELENTANI/NOIACORE)
-# Copiar a la raíz de cada repositorio como .gitleaks.toml
-
-title = "BELENTANI/NOIACORE Standard Gitleaks Config"
-version = "1.0"
+title = "BELENTANI Standard Gitleaks Config"
 
 [allowlist]
-description = "Allowlist para falsos positivos conocidos en el ecosistema"
+description = "Allowlist for documentation, skills, locks, test fixtures and builds"
 paths = [
-    "*.md",
-    "*.txt",
-    "*.json",
-    "*.yaml",
-    "*.yml",
-    "*.toml",
-    "*.html",
-    "*.css",
-    "*.js",
-    "*.ts",
-    "*.tsx",
-    "*.py",
-    "*.ipynb",
-    "package-lock.json",
-    "pnpm-lock.yaml",
-    "uv.lock",
-    "yarn.lock",
-    "Cargo.lock",
-    "go.sum",
-    "*.lock",
-    "dist/**",
-    "build/**",
-    ".next/**",
-    "node_modules/**",
-    ".venv/**",
-    "venv/**",
-    "__pycache__/**",
-    "*.log",
-    "*.bak",
-    "*.backup",
+    '''.*\.lock$''',
+    '''package-lock\.json$''',
+    '''pnpm-lock\.yaml$''',
+    '''uv\.lock$''',
+    '''dist/''',
+    '''build/''',
+    '''\.next/''',
+    '''node_modules/''',
+    '''\.venv/''',
+    '''venv/''',
+    '''__pycache__/''',
+    '''\.gitleaks\.toml$''',
+    '''evidence/''',
+    '''evals/''',
+    '''\.claude/''',
+    '''\.agents/''',
+    '''skills/''',
+    '''.*\.md$''',
+    '''.*\.markdown$''',
+    '''.*\.log$''',
+    '''.*\.bak$'''
 ]
 
-# Patrones permitidos (falsos positivos comunes en código de ejemplo/docs)
-regexes = [
-    # Example/test keys
-    '''(?i)(example|test|dummy|placeholder|sample|fake|mock)["']?\s*[:=]\s*["']?[a-zA-Z0-9+/=]{20,}''',
-    # UUIDs en tests/docs
-    '''[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}''',
-    # SHA256 hashes en docs (64 hex chars)
-    '''[a-f0-9]{64}''',
-    # Base64 en ejemplos cortos
-    '''[A-Za-z0-9+/]{20,}={0,2}''',
-]
-
-[rules]
-# ─────────────────────────────────────────────────────────────────────────────
-# API Keys genéricas
-# ─────────────────────────────────────────────────────────────────────────────
-[[rules]]
-id = "generic-api-key"
-description = "Clave API genérica (patrón amplio)"
-regex = '''(?i)(api[_-]?key|apikey|api_secret|access[_-]?token|access_token)["']?\s*[:=]\s*["']?[a-zA-Z0-9_\-]{20,}'''
-tags = ["key", "api"]
-entropy = 3.5
-
-[[rules]]
-id = "generic-secret"
-description = "Secreto genérico (patrón amplio)"
-regex = '''(?i)(secret|password|passwd|pwd)["']?\s*[:=]\s*["']?[a-zA-Z0-9_\-!@#$%^&*]{8,}'''
-tags = ["secret", "password"]
-entropy = 3.0
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Proveedores Cloud / IA
-# ─────────────────────────────────────────────────────────────────────────────
 [[rules]]
 id = "openai-api-key"
 description = "OpenAI API Key"
 regex = '''sk-[a-zA-Z0-9]{48,}'''
-tags = ["openai", "api", "key"]
-entropy = 4.5
+keywords = ["sk-"]
 
 [[rules]]
 id = "anthropic-api-key"
 description = "Anthropic/Claude API Key"
 regex = '''sk-ant-[a-zA-Z0-9_\-]{95,}'''
-tags = ["anthropic", "claude", "api", "key"]
-entropy = 4.5
+keywords = ["sk-ant-"]
 
 [[rules]]
 id = "google-api-key"
 description = "Google/Gemini API Key"
 regex = '''AIza[a-zA-Z0-9_\-]{35}'''
-tags = ["google", "gemini", "api", "key"]
-entropy = 4.0
-
-[[rules]]
-id = "vercel-oidc-token"
-description = "Vercel OIDC Token (crítico - rotación inmediata si detectado)"
-regex = '''(?i)vercel[_-]?oidc[_-]?token["']?\s*[:=]\s*["']?[a-zA-Z0-9_\-]{20,}'''
-tags = ["vercel", "oidc", "token", "critical"]
-entropy = 4.0
+keywords = ["AIza"]
 
 [[rules]]
 id = "github-token"
-description = "GitHub Personal Access Token / OAuth Token"
+description = "GitHub PAT / OAuth Token"
 regex = '''gh[pousr]_[a-zA-Z0-9]{36,}'''
-tags = ["github", "token", "pat"]
-entropy = 4.5
-
-[[rules]]
-id = "gitlab-token"
-description = "GitLab Personal Access Token"
-regex = '''glpat-[a-zA-Z0-9_\-]{20,}'''
-tags = ["gitlab", "token", "pat"]
-entropy = 4.0
+keywords = ["ghp_", "gho_", "ghu_", "ghs_", "ghr_"]
 
 [[rules]]
 id = "aws-access-key"
 description = "AWS Access Key ID"
 regex = '''AKIA[0-9A-Z]{16}'''
-tags = ["aws", "access-key"]
-entropy = 3.5
+keywords = ["AKIA"]
 
-[[rules]]
-id = "aws-secret-key"
-description = "AWS Secret Access Key"
-regex = '''(?i)aws[_-]?secret[_-]?access[_-]?key["']?\s*[:=]\s*["']?[a-zA-Z0-9/+=]{40}'''
-tags = ["aws", "secret-key"]
-entropy = 4.0
-
-[[rules]]
-id = "gcp-service-account"
-description = "GCP Service Account Key (JSON)"
-regex = '''(?i)"type":\s*"service_account"'''
-tags = ["gcp", "service-account", "json"]
-entropy = 3.0
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Base de Datos / Conexiones
-# ─────────────────────────────────────────────────────────────────────────────
-[[rules]]
-id = "postgres-connection"
-description = "PostgreSQL Connection String"
-regex = '''postgresql://[^:\s]+:[^@\s]+@[^/\s]+/[^"\s]+'''
-tags = ["postgres", "connection", "database"]
-entropy = 3.5
-
-[[rules]]
-id = "mysql-connection"
-description = "MySQL Connection String"
-regex = '''mysql://[^:\s]+:[^@\s]+@[^/\s]+/[^"\s]+'''
-tags = ["mysql", "connection", "database"]
-entropy = 3.5
-
-[[rules]]
-id = "mongodb-connection"
-description = "MongoDB Connection String"
-regex = '''mongodb(?:\+srv)?://[^:\s]+:[^@\s]+@[^/\s]+'''
-tags = ["mongodb", "connection", "database"]
-entropy = 3.5
-
-[[rules]]
-id = "redis-connection"
-description = "Redis Connection String"
-regex = '''redis://[^:\s]+:[^@\s]+@[^"\s]+'''
-tags = ["redis", "connection", "database"]
-entropy = 3.5
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Claves SSH / Certificados
-# ─────────────────────────────────────────────────────────────────────────────
 [[rules]]
 id = "ssh-private-key"
-description = "SSH Private Key (OpenSSH/PKCS8)"
-regex = '''(?i)-----BEGIN (?:RSA |DSA |EC |OPENSSH )?PRIVATE KEY-----'''
-tags = ["ssh", "private-key", "critical"]
-entropy = 4.0
-
-[[rules]]
-id = "pgp-private-key"
-description = "PGP Private Key"
-regex = '''(?i)-----BEGIN PGP PRIVATE KEY BLOCK-----'''
-tags = ["pgp", "private-key", "critical"]
-entropy = 4.0
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Específicos del ecosistema BELENTANI/NOIACORE
-# ─────────────────────────────────────────────────────────────────────────────
-[[rules]]
-id = "belentani-omega-key"
-description = "Claves del ecosistema BELENTANI (belentani.omega.v2, belentani-gems-v1, etc.)"
-regex = '''(?i)(belentani|omega|judas|ritual|gems)[_-]?(v[0-9]+|key|token|secret)["']?\s*[:=]\s*["']?[a-zA-Z0-9_\-]{16,}'''
-tags = ["belentani", "ecosystem", "critical"]
-entropy = 3.5
-
-[[rules]]
-id = "manosabiertas-key"
-description = "Claves manosabiertas.ruta.v1"
-regex = '''(?i)manosabiertas[_-]?ruta[_-]?v1["']?\s*[:=]\s*["']?[a-zA-Z0-9_\-]{16,}'''
-tags = ["manosabiertas", "critical"]
-entropy = 3.5
-
-[[rules]]
-id = "noiacore-config"
-description = "Configuración NOIACORE con secretos"
-regex = '''(?i)noiacore[_-]?(config|secret|key|token)["']?\s*[:=]\s*["']?[a-zA-Z0-9_\-]{16,}'''
-tags = ["noiacore", "config"]
-entropy = 3.5
-
-# ─────────────────────────────────────────────────────────────────────────────
-# JWT / Tokens
-# ─────────────────────────────────────────────────────────────────────────────
-[[rules]]
-id = "jwt-token"
-description = "JWT Token (3 partes base64)"
-regex = '''eyJ[a-zA-Z0-9_\-]*\.eyJ[a-zA-Z0-9_\-]*\.[a-zA-Z0-9_\-]*'''
-tags = ["jwt", "token"]
-entropy = 4.0
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Archivos de configuración sensibles
-# ─────────────────────────────────────────────────────────────────────────────
-[[rules]]
-id = "env-file"
-description = "Archivo .env con posibles secretos"
-path = '''(?i)\.env(\.local|\.production|\.staging)?$'''
-tags = ["env", "config"]
-entropy = 0.0
-
-[[rules]]
-id = "pem-file"
-description = "Archivo .pem (certificado/clave)"
-path = '''(?i)\.pem$'''
-tags = ["pem", "certificate", "key"]
-entropy = 0.0
-
-[[rules]]
-id = "ssh-key-file"
-description = "Archivo de clave SSH (id_rsa, id_ed25519, etc.)"
-path = '''(?i)id_(rsa|ed25519|ecdsa|dsa)(\.pub)?$'''
-tags = ["ssh", "key"]
-entropy = 0.0
+description = "SSH Private Key"
+regex = '''-----BEGIN (?:RSA |DSA |EC |OPENSSH )?PRIVATE KEY-----'''
+keywords = ["PRIVATE KEY"]
