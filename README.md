@@ -191,3 +191,9 @@ Véase `plataforma/OFERTA.md`, `plataforma/precios.json`, `plataforma/ONEPAGER.m
 ## Alcance del producto
 
 La [ficha del producto](plataforma/FICHA.md) conserva el alcance y las tareas pendientes.
+
+
+## 🌌 Módulo Integrado BELENTANI MAX+ (Tutor IA, Voz Humana y Terminal Win)
+- **Tutor IA Adaptativo**: Asistencia pedagógica y técnica integrada.
+- **Voz Humana de Artista**: Síntesis de voz con perfil Belentani (andrógino sutil, close-mic, -14 LUFS).
+- **Terminal Windows 11 Simulada**: Interfaz de comandos interactiva integrada.

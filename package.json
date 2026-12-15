@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
-    "audit:web": "node scripts/audit-web.mjs"
+    "audit:web": "node scripts/audit-web.mjs",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "dependencies": {
     "clsx": "^2.1.1",

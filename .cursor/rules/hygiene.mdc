@@ -1,0 +1,61 @@
+# .cursor/rules — Reglas de higiene y arquitectura (NOIACORE / PVC-U)
+# Copiar este archivo a la raíz de cada repositorio como .cursor/rules/hygiene.mdc
+# o .cursor/rules.md según la versión de Cursor.
+
+# Offline-first: no dependencias de CDN externas salvo estrictamente necesario.
+offline-first:
+  enabled: true
+  allow_cdn_only_when: ["strictly_necessary"]
+  preferred: "local_assets_bundled"
+
+# Branch protection para productos de producción verificados.
+branch_protection:
+  required_branches:
+    - main
+    - production
+  require_passing_ci: true
+  production_verified_products:
+    - nexus-os
+    - heyduck
+    - fazluiz3d-ecosystem
+
+# Proveedores de IA aprobados (vía variables de entorno unificadas).
+ai_providers:
+  approved:
+    - Alibaba/Qwen
+    - OpenRouter
+    - Groq
+    - DeepSeek
+    - NVIDIA NIM
+  env_vars:
+    - NVIDIA_NIM_API_KEY
+    - OPENROUTER_API_KEY
+    - GROQ_API_KEY
+    - GEMINI_API_KEY
+
+# Estructura modular: evitar archivos HTML/JS únicos; usar ES6 modules o React/Next.js.
+structure:
+  prefer_modular: true
+  allowed_frameworks:
+    - React
+    - Next.js
+    - Vanilla ES6 modules
+  forbid_single_file_html_js: true
+
+# Seguridad: escaneo de secretos con gitleaks, ningún secreto en texto plano.
+security:
+  secrets_scan_tool: gitleaks
+  no_plaintext_secrets: true
+  env_file_patterns:
+    - ".env*"
+    - "secrets/**"
+    - "*.pem"
+    - "id_rsa*"
+
+# Lenguaje de documentación: Português > Español > English (+ Català).
+docs:
+  language_hierarchy:
+    - Português
+    - Español
+    - English
+    - Català

@@ -1,162 +1,136 @@
-# Artefactos de sistema operativo, cachés y compilaciones
-._*
-__MACOSX/
-Desktop.ini
-desktop.ini
-.DS_Store
-Thumbs.db
-.git.corrupt/
+# .gitignore — Estándar BELENTANI/NOIACORE
+# Copiar a la raíz de cada repositorio
 
-# Dependencias y salidas de build web
-node_modules/
-dist/
-build/
-.next/
-out/
-.turbo/
-playwright-report/
-
-# Python: entornos virtuales, bytecode y cachés de herramientas
+# ── Python ──────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
+*.so
 .venv/
 venv/
-*.egg-info/
-coverage/
-htmlcov/
+.env
+.env.local
+.env.*
+*.pem
+*.key
+id_rsa*
+secrets/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.cache/
-
-# Secretos y credenciales locales (nunca versionar)
-.env
-.env.*
-!.env.example
-!.env.sample
-*.pem
-*.key
-*.p12
-*.pfx
-*.keystore
-*.jks
-id_rsa
-id_ed25519
-.secrets
-secrets.json
-.npmrc
-.pypirc
-.user_env
-*.log
-
-# Metadatos locales de editores y asistentes
-.cursor/
-.vscode/
-.aider*
-BIO.md
-REPO.md
-
-# === AÃ±adido por mejora automÃ¡tica NOIACORE ===
-# === OS ===
-.DS_Store
-._*
-__MACOSX/
-Thumbs.db
-Desktop.ini
-desktop.ini
-
-# === Python ===
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-parts/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
+.pyright_cache/
+.coverage
+coverage.xml
 htmlcov/
-
-# === Node ===
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-package-lock.json
-.pnpm-store
-.pnp
-.pnp.js
-
-# === Build outputs ===
 dist/
 build/
-*.tsbuildinfo
-next/
-out/
-.next/
-*.class
-target/
+*.egg-info/
+pip-wheel-metadata/
+uv.lock  # NO ignorar - commitear
 
-# === IDE ===
-.vscode/
+# ── Node.js ─────────────────────────────────────────────────────────────
+node_modules/
+dist/
+build/
+.next/
+.env
+.env.local
+.env.*
+pnpm-lock.yaml  # NO ignorar - commitear
+yarn.lock  # NO ignorar - commitear
+package-lock.json  # NO ignorar - commitear
+*.log
+npm-debug.log*
+.vercel
+.netlify
+.turbo
+
+# ── IDE / Editor ────────────────────────────────────────────────────────
 .idea/
+.vscode/
 *.swp
 *.swo
 *~
-
-# === OS generated ===
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
 Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
-# === Secrets ===
-.env
-.env.*
-!.env.example
-!.env.sample
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# ── OS ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Secrets (gitleaks los detecta, pero ignorar por seguridad) ──────────
 *.pem
 *.key
+id_rsa*
+*.env*
+secrets/
+*.crt
 *.p12
 *.pfx
-*.keystore
 *.jks
-id_rsa
-id_ed25519
-.secrets
-secrets.json
-*.enc
-.vault-pass
 
-# === Vercel ===
-.vercel
+# ── Data / Big Data ─────────────────────────────────────────────────────
+*.parquet
+*.arrow
+*.feather
+*.lance/
+*.duckdb
+*.db
+*.sqlite
+*.sqlite3
+*.wal
+*.shm
+data/
+*.tar.zst
+*.tar.gz
+*.tar.xz
+webdataset/
+bronze/
+silver/
+gold/
 
-# === Misc ===
+# ── Logs ────────────────────────────────────────────────────────────────
 *.log
-npm-debug.log*
-yarn-integrity
+logs/
+*.out
+*.err
 
-*.bak*
-*.bak-*
+# ── Cache ───────────────────────────────────────────────────────────────
+.cache/
+*.cache
+.eslintcache
+.stylelintcache
+.tsbuildinfo
 
-# Local editor and recovery artifacts
+# ── Testing ─────────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+visual-tests/
+
+# ── Build Output ────────────────────────────────────────────────────────
+dist/
+build/
+*.min.js
+*.min.css
+*.map
+
+# ── Vendor / Offline-first ──────────────────────────────────────────────
+vendor/
+public/assets/
+public/vendor/
+
+# ── Misc ────────────────────────────────────────────────────────────────
+*.bak
+*.backup
 *.tmp
+*.temp
+*.orig
+*.rej

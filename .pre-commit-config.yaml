@@ -1,13 +1,178 @@
-# repo-forge
+# .pre-commit-config.yaml — Configuración estándar pre-commit (BELENTANI/NOIACORE)
+# Copiar a la raíz de cada repositorio
+
 repos:
+  # ─────────────────────────────────────────────────────────────────────────────
+  # General / Multi-language
+  # ─────────────────────────────────────────────────────────────────────────────
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0
+    rev: v5.0.0
     hooks:
       - id: trailing-whitespace
+        exclude: ^(.*\.(md|txt|json|yaml|yml|toml))$
       - id: end-of-file-fixer
-      - id: check-json
+        exclude: ^(.*\.(md|txt|json|yaml|yml|toml))$
       - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ['--maxkb=5000']
+      - id: check-case-conflict
+      - id: check-symlinks
+      - id: destroyered-data
+      - id: mixed-line-ending
+        args: ['--fix=lf']
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Secretos (Gitleaks)
+  # ─────────────────────────────────────────────────────────────────────────────
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.18.4
+    rev: v8.18.0
     hooks:
       - id: gitleaks
+        name: gitleaks
+        entry: gitleaks detect --source . --verbose --redact --config .gitleaks.toml
+        language: system
+        types: [text]
+        exclude: ^(.*\.(lock|log|bak|backup))$
+        verbose: true
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Python (Ruff + Pyright + pytest)
+  # ─────────────────────────────────────────────────────────────────────────────
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.0
+    hooks:
+      - id: ruff
+        name: ruff check
+        args: [--fix, --show-fixes]
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        types: [python]
+
+  - repo: local
+    hooks:
+      - id: pyright
+        name: pyright type check
+        entry: pyright
+        language: system
+        types: [python]
+        require_serial: true
+        pass_filenames: false
+        always_run: true
+        verbose: true
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # TypeScript/JavaScript (ESLint + Prettier + TypeScript)
+  # ─────────────────────────────────────────────────────────────────────────────
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v3.1.0
+    hooks:
+      - id: prettier
+        name: prettier format
+        types_or: [javascript, typescript, tsx, jsx, json, yaml, yml, toml, markdown, css, scss, html, vue, svelte]
+        exclude: ^(.*\.(lock|min\.js|bundle\.js))$
+        args: [--write]
+
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: pnpm lint
+        language: system
+        types: [javascript, typescript, tsx, jsx]
+        require_serial: true
+        pass_filenames: false
+        always_run: true
+        verbose: true
+
+      - id: typecheck
+        name: typescript type check
+        entry: pnpm typecheck
+        language: system
+        types: [typescript, tsx]
+        require_serial: true
+        pass_filenames: false
+        always_run: true
+        verbose: true
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Markdown / Documentation
+  # ─────────────────────────────────────────────────────────────────────────────
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.41.0
+    hooks:
+      - id: markdownlint
+        name: markdownlint
+        args: [--config, .markdownlint.json]
+        types: [markdown]
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Shell / PowerShell
+  # ─────────────────────────────────────────────────────────────────────────────
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.10.0
+    hooks:
+      - id: shellcheck
+        name: shellcheck
+        types: [shell]
+        args: [-x, -e, 'SC2034', '-e', 'SC2155']
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Docker
+  # ─────────────────────────────────────────────────────────────────────────────
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.12.0
+    hooks:
+      - id: hadolint
+        name: hadolint
+        types: [dockerfile]
+        args: [--ignore, 'DL3008', '--ignore', 'DL3009']
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Git / Commit messages
+  # ─────────────────────────────────────────────────────────────────────────────
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v3.13.0
+    hooks:
+      - id: commitizen
+        name: commitizen
+        stages: [commit-msg]
+        types: [text]
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Security / Dependencies
+  # ─────────────────────────────────────────────────────────────────────────────
+  - repo: local
+    hooks:
+      - id: uv-audit
+        name: uv audit (Python deps)
+        entry: uv run pip-audit
+        language: system
+        types: [python]
+        require_serial: true
+        pass_filenames: false
+        always_run: false  # Solo en CI, no en local
+        verbose: true
+
+      - id: npm-audit
+        name: npm audit (Node deps)
+        entry: npm audit --audit-level=high
+        language: system
+        types: [javascript, typescript]
+        require_serial: true
+        pass_filenames: false
+        always_run: false  # Solo en CI
+        verbose: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Configuración global
+# ─────────────────────────────────────────────────────────────────────────────
+default_stages: [pre-commit]
+default_install_hook_types: [pre-commit, commit-msg]
+fail_fast: true
+
+# Para projects Python-only, comentar hooks TypeScript y viceversa
+# Usar `pre-commit run --hook-stage manual` para hooks `always_run: false`
