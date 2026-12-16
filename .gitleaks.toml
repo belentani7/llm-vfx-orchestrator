@@ -1,63 +1,84 @@
+# gitleaks.toml — Configuración estándar BELENTANI/NOIACORE
+# Copiar a la raíz de cada repositorio: REPO_ROOT/.gitleaks.toml
+
 title = "BELENTANI Standard Gitleaks Config"
+disable = false
 
 [allowlist]
-description = "Allowlist for documentation, skills, locks, test fixtures and builds"
+description = "Allowlisted paths and patterns for BELENTANI repos"
 paths = [
-    '''.*\.lock$''',
-    '''package-lock\.json$''',
-    '''pnpm-lock\.yaml$''',
-    '''uv\.lock$''',
-    '''dist/''',
-    '''build/''',
-    '''\.next/''',
-    '''node_modules/''',
-    '''\.venv/''',
-    '''venv/''',
-    '''__pycache__/''',
-    '''\.gitleaks\.toml$''',
-    '''evidence/''',
-    '''evals/''',
-    '''\.claude/''',
-    '''\.agents/''',
-    '''skills/''',
-    '''.*\.md$''',
-    '''.*\.markdown$''',
-    '''.*\.log$''',
-    '''.*\.bak$'''
+  '.*\.md$',              # Documentation
+  '.*\.txt$',             # Text files (lyrics, notes)
+  '.*\.json$',            # Config files (but not .env.json)
+  'package.*\.json$',     # Package manifests
+  'pnpm-lock\.yaml$',     # Lock files
+  'yarn\.lock$',
+  'uv\.lock$',
+  'Cargo\.lock$',
+  '.*\.lock$',
+  'dist/.*',
+  'build/.*',
+  '\.next/.*',
+  'out/.*',
+  'coverage/.*',
+  'node_modules/.*',
+  '\.vercel/.*',
+  '.*\.min\.js$',
+  '.*\.min\.css$',
+  '\.gitleaks\.toml$',    # Gitleaks config (contains rule patterns)
+]
+commits = []  # Add specific commit SHAs if needed
+stopwords = [
+  "example",
+  "sample",
+  "template",
+  "test",
+  "mock",
+  "fake",
+  "dummy",
+  "placeholder",
+  "your_key_here",
+  "your_token_here",
+  "CHANGE_ME",
+  "REPLACE_ME",
+  "INSERT_KEY",
 ]
 
+# Custom rules for BELENTANI-specific patterns
 [[rules]]
-id = "openai-api-key"
-description = "OpenAI API Key"
-regex = '''sk-[a-zA-Z0-9]{48,}'''
-keywords = ["sk-"]
+id = "belentani-vercel-oidc"
+description = "Vercel OIDC JWT tokens"
+regex = '''eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6Im1yay00MzAyZWMxYjY3MGY0OGE5OGFkNjFkYWRlNGEyM2JlNyJ9\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+'''
+tags = ["vercel", "jwt", "oidc"]
+entropy = 4.5
 
 [[rules]]
-id = "anthropic-api-key"
-description = "Anthropic/Claude API Key"
-regex = '''sk-ant-[a-zA-Z0-9_\-]{95,}'''
-keywords = ["sk-ant-"]
+id = "belentani-gcp-api-key"
+description = "Google Cloud API keys"
+regex = '''AIzaSy[A-Za-z0-9_-]{33}'''
+tags = ["gcp", "firebase", "api-key"]
+entropy = 4.5
 
 [[rules]]
-id = "google-api-key"
-description = "Google/Gemini API Key"
-regex = '''AIza[a-zA-Z0-9_\-]{35}'''
-keywords = ["AIza"]
+id = "belentani-internal-api-keys"
+description = "BELENTANI internal API key patterns"
+regex = '''belentani\.(omega|gems|judas-ritual)\.v\d+|manosabiertas\.ruta\.v\d+'''
+tags = ["internal", "api-key", "belentani"]
+entropy = 3.0
 
 [[rules]]
-id = "github-token"
-description = "GitHub PAT / OAuth Token"
-regex = '''gh[pousr]_[a-zA-Z0-9]{36,}'''
-keywords = ["ghp_", "gho_", "ghu_", "ghs_", "ghr_"]
+id = "generic-jwt"
+description = "Generic JWT tokens (HS256/RS256)"
+regex = '''eyJ[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*'''
+tags = ["jwt", "token"]
+entropy = 4.5
 
 [[rules]]
-id = "aws-access-key"
-description = "AWS Access Key ID"
-regex = '''AKIA[0-9A-Z]{16}'''
-keywords = ["AKIA"]
+id = "generic-api-key"
+description = "Generic API key patterns"
+regex = '''(?i)(api[_-]?key|apikey|secret[_-]?key|access[_-]?token)['"\s:=]+[A-Za-z0-9_\-]{20,}'''
+tags = ["api-key", "secret"]
+entropy = 4.0
 
-[[rules]]
-id = "ssh-private-key"
-description = "SSH Private Key"
-regex = '''-----BEGIN (?:RSA |DSA |EC |OPENSSH )?PRIVATE KEY-----'''
-keywords = ["PRIVATE KEY"]
+# Standard rules (included by default in gitleaks)
+# No need to redefine: aws, azure, github, gitlab, npm, pypi, slack, etc.

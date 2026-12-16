@@ -1,183 +1,84 @@
-# hygiene.yml — Estándar Unificado de Higiene de Repositorio (BELENTANI/NOIACORE/PVC-U)
-# Copiar a la raíz de cada repositorio como hygiene.yml y personalizar
+# hygiene.yml — Estándar de higiene BELENTANI/NOIACORE
+# Copiar a la raíz de cada repositorio: REPO_ROOT/hygiene.yml
+# Versión: 1.0 | Standard: NOIACORE / PVC-U
 
 version: 1
-standard: BELENTANI / NOIACORE / PVC-U
+standard: "NOIACORE / PVC-U"
 
-# ── Offline-First ──────────────────────────────────────────────────────────
+# === OFFLINE FIRST ===
 offline_first:
   enabled: true
   no_external_cdn_unless_strictly_necessary: true
-  vendor_third_party: true
-  local_fonts: true
-  service_worker: true
-  opfs_storage: true
+  preferred: "local_assets_bundled"
+  allow_cdn_only_when: ["strictly_necessary", "fonts", "analytics"]
 
-# ── Protección de Ramas ────────────────────────────────────────────────────
+# === BRANCH PROTECTION ===
 branch_protection:
-  branches:
-    - main
-    - production
-    - release/*
+  branches: ["main", "production"]
   require_passing_ci_cd: true
-  require_reviews: 1
-  dismiss_stale_reviews: true
-  require_signed_commits: false
-  products:
-    - belentani-ecosystem
-    - noiacore-stack
+  products: ["nexus-os", "heyduck", "fazluiz3d-ecosystem", "belentani-forge"]
 
-# ── Calidad de Código ──────────────────────────────────────────────────────
+# === CODE QUALITY ===
 code_quality:
-  # Python
-  python:
-    formatter: ruff
-    linter: ruff
-    type_checker: pyright
-    line_length: 100
-    target_version: py312
-    min_version: "3.12"
-    virtual_env: .venv
-    dependency_manager: uv
-    lock_file: uv.lock
-  # TypeScript/JavaScript
-  typescript:
-    formatter: prettier
-    linter: eslint
-    type_checker: tsc
-    strict: true
-    module_resolution: bundler
-    target: ES2022
-    module: ESNext
-    jsx: react-jsx
-  # General
   refactor_single_file_html_js: true
   modular_structure: true
-  allowed_frameworks:
-    - React
-    - Next.js
-    - Vanilla ES Modules (Three.js, GSAP)
-    - FastAPI / Starlette
-  forbidden_patterns:
-    - "console.log"  # en producción
-    - "debugger"
-    - "@ts-ignore"  # sin justificación
-    - "eslint-disable"  # sin justificación
-    - "any"  # sin justificación en TypeScript
-    - "print("  # en producción Python
+  allowed_frameworks: ["React", "Next.js", "Vanilla ES6 modules", "Three.js", "GSAP"]
+  max_file_lines: 3000
+  prefer_composition: true
 
-# ── Integración IA / MCP ───────────────────────────────────────────────────
+# === AI INTEGRATION ===
 ai_integration:
   use_unified_env_vars: true
-  approved_providers:
-    - Alibaba/Qwen
-    - OpenRouter
-    - Groq
-    - DeepSeek
-    - NVIDIA NIM
-    - Anthropic (Claude)
-    - Google (Gemini)
-    - Ollama (local)
-  mcp_servers_standard:
-    - filesystem-mcp
-    - database-mcp
-    - audio-mcp
-    - graphics-mcp
-    - webgl-mcp
-    - agent-mcp
-    - memory-mcp
-    - knowledge-mcp
-    - analytics-mcp
-    - deployment-mcp
-    - security-mcp
-    - compression-mcp
-  agent_config_path: .agentrc
-  skills_registry: .agents/skills
+  approved_providers: ["Alibaba/Qwen", "OpenRouter", "Groq", "DeepSeek", "NVIDIA NIM"]
+  env_vars:
+    - "NVIDIA_NIM_API_KEY"
+    - "OPENROUTER_API_KEY"
+    - "GROQ_API_KEY"
+    - "GEMINI_API_KEY"
+  forbid_hardcoded_endpoints: true
 
-# ── Seguridad ──────────────────────────────────────────────────────────────
+# === SECURITY ===
 security:
   secrets_scan:
-    tool: gitleaks
-    config: .gitleaks.toml
-    frequency: per_commit
-    ci_gate: true
+    tool: "gitleaks"
+    frequency: "per_commit"
+    config: ".gitleaks.toml"
   no_plaintext_secrets: true
   rotate_exposed_keys: true
-  allowed_env_vars_runtime:
-    - NOIACORE_ROOT
-    - LOCAL_AGENT_DB
-    - PYTHONIOENCODING=utf-8
-    - PYTHONUNBUFFERED=1
-  # Las claves de proveedor SOLO por alias de entorno, nunca enumeradas/leídas/copiadas/rotadas auto
-  dependency_audit:
-    tool: uv audit  # Python
-    frequency: weekly
-  npm_audit:
-    tool: npm audit
-    frequency: weekly
+  env_file_patterns: [".env*", "secrets/**", "*.pem", "id_rsa*", "id_ed25519*"]
+  allow_secrets_in: ["*.example", "*.sample", "*.template"]
 
-# ── Documentación ──────────────────────────────────────────────────────────
+# === DOCUMENTATION ===
 documentation:
-  language_hierarchy:
-    - Português
-    - Español
-    - English
-    - Català
-  required_files:
-    - AGENTS.md
-    - hygiene.yml
-    - README.md
-    - LICENSE
-    - CHANGELOG.md
-  adr_dir: docs/adr
+  language_hierarchy: ["Português", "Español", "English", "Català"]
+  require_readme: true
+  require_agents_md: true
+  require_changelog: true
 
-# ── Cursor Rules ───────────────────────────────────────────────────────────
-cursor_rules_path: .cursor/rules/hygiene.mdc
+# === BUILD / DEPLOY ===
+build_deploy:
+  verify_build: true
+  verify_typecheck: true
+  verify_lint: true
+  verify_tests: true
+  verify_gitleaks: true
+  verify_accessibility: true
+  verify_performance: true
+  deploy_targets: ["Vercel", "Cloudflare Pages", "GitHub Pages", "Railway", "Fly.io"]
+  no_duplicate_projects: true
+  verify_canonical_project: true
 
-# ── Git ────────────────────────────────────────────────────────────────────
-git:
-  commit_message_format: "conventional"
-  sign_commits: false
-  auto_stage: false
-  protected_paths:
-    - "*.env"
-    - "*.env.local"
-    - "secrets/**"
-    - "*.pem"
-    - "id_rsa*"
-    - "*.key"
-
-# ── Testing ────────────────────────────────────────────────────────────────
-testing:
-  python:
-    framework: pytest
-    coverage_min: 80
-    markers: [unit, integration, e2e, slow]
-  typescript:
-    framework: vitest
-    coverage_min: 80
-    browser: true
-  e2e:
-    framework: playwright
-    browsers: [chromium, firefox, webkit]
-
-# ── Performance Budgets ────────────────────────────────────────────────────
+# === PERFORMANCE ===
 performance:
-  lcp_max_ms: 2500
-  inp_max_ms: 200
-  cls_max: 0.1
-  bundle_initial_max_kb: 400
-  bundle_total_max_mb: 50
-  webgl_draw_calls_max: 100
-  webgl_triangles_max: 150000
-  texture_memory_max_mb: 256
-
-# ── Accessibility ──────────────────────────────────────────────────────────
-accessibility:
-  wcag_level: AA
-  version: "2.2"
-  axe_core: true
-  pa11y: true
-  contrast_ratio_min: 4.5
-  focus_visible: true
-  reduced_motion: true
+  lcp_target_ms: 2500
+  inp_target_ms: 200
+  cls_target: 0.1
+  budgets:
+    js_kb: 200
+    css_kb: 50
+    total_kb: 500
+  webgl:
+    max_draw_calls: 100
+    max_triangles: 150000
+    texture_max_kb: 2048
+    ktx2_required: true

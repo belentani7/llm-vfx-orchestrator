@@ -1,136 +1,93 @@
-# .gitignore — Estándar BELENTANI/NOIACORE
-# Copiar a la raíz de cada repositorio
+# === OS ===
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+Desktop.ini
+desktop.ini
 
-# ── Python ──────────────────────────────────────────────────────────────
+# === Python ===
 __pycache__/
 *.py[cod]
+*$py.class
 *.so
-.venv/
-venv/
-.env
-.env.local
-.env.*
-*.pem
-*.key
-id_rsa*
-secrets/
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+lib/
+lib64/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+htmlcov/
+.coverage
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.pyright_cache/
-.coverage
-coverage.xml
-htmlcov/
-dist/
-build/
-*.egg-info/
-pip-wheel-metadata/
-uv.lock  # NO ignorar - commitear
+.uv/
 
-# ── Node.js ─────────────────────────────────────────────────────────────
+# === Node ===
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.pnpm-store
+.pnp
+.pnp.js
+*.tsbuildinfo
+
+# === Build outputs ===
 dist/
 build/
 .next/
-.env
-.env.local
-.env.*
-pnpm-lock.yaml  # NO ignorar - commitear
-yarn.lock  # NO ignorar - commitear
-package-lock.json  # NO ignorar - commitear
-*.log
-npm-debug.log*
-.vercel
-.netlify
-.turbo
+out/
+*.class
+target/
 
-# ── IDE / Editor ────────────────────────────────────────────────────────
-.idea/
+# === IDE ===
 .vscode/
+.idea/
 *.swp
 *.swo
 *~
-.DS_Store
-Thumbs.db
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
 
-# ── OS ──────────────────────────────────────────────────────────────────
-.DS_Store
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-
-# ── Secrets (gitleaks los detecta, pero ignorar por seguridad) ──────────
+# === Secrets ===
+.env
+.env.*
+!.env.example
+!.env.sample
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 *.pem
 *.key
-id_rsa*
-*.env*
-secrets/
-*.crt
 *.p12
 *.pfx
+*.keystore
 *.jks
+id_rsa
+id_ed25519
+.secrets/
+secrets.json
+*.enc
+.vault-pass
 
-# ── Data / Big Data ─────────────────────────────────────────────────────
-*.parquet
-*.arrow
-*.feather
-*.lance/
-*.duckdb
-*.db
-*.sqlite
-*.sqlite3
-*.wal
-*.shm
-data/
-*.tar.zst
-*.tar.gz
-*.tar.xz
-webdataset/
-bronze/
-silver/
-gold/
+# === Vercel ===
+.vercel
 
-# ── Logs ────────────────────────────────────────────────────────────────
+# === Misc ===
 *.log
-logs/
-*.out
-*.err
-
-# ── Cache ───────────────────────────────────────────────────────────────
-.cache/
-*.cache
+npm-debug.log*
+yarn-integrity
+*.tsbuildinfo
 .eslintcache
-.stylelintcache
-.tsbuildinfo
-
-# ── Testing ─────────────────────────────────────────────────────────────
-coverage/
-.nyc_output/
-playwright-report/
-test-results/
-visual-tests/
-
-# ── Build Output ────────────────────────────────────────────────────────
-dist/
-build/
-*.min.js
-*.min.css
-*.map
-
-# ── Vendor / Offline-first ──────────────────────────────────────────────
-vendor/
-public/assets/
-public/vendor/
-
-# ── Misc ────────────────────────────────────────────────────────────────
-*.bak
-*.backup
-*.tmp
-*.temp
-*.orig
-*.rej

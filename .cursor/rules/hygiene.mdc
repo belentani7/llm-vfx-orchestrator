@@ -1,61 +1,74 @@
-# .cursor/rules — Reglas de higiene y arquitectura (NOIACORE / PVC-U)
-# Copiar este archivo a la raíz de cada repositorio como .cursor/rules/hygiene.mdc
-# o .cursor/rules.md según la versión de Cursor.
+# .cursor/rules/hygiene.mdc — Reglas Cursor BELENTANI/NOIACORE
+# Copiar a: REPO_ROOT/.cursor/rules/hygiene.mdc
 
-# Offline-first: no dependencias de CDN externas salvo estrictamente necesario.
+# === OFFLINE FIRST ===
 offline-first:
   enabled: true
-  allow_cdn_only_when: ["strictly_necessary"]
+  allow_cdn_only_when: ["strictly_necessary", "fonts", "analytics"]
   preferred: "local_assets_bundled"
 
-# Branch protection para productos de producción verificados.
+# === BRANCH PROTECTION ===
 branch_protection:
-  required_branches:
-    - main
-    - production
+  required_branches: ["main", "production"]
   require_passing_ci: true
-  production_verified_products:
-    - nexus-os
-    - heyduck
-    - fazluiz3d-ecosystem
+  production_verified_products: ["nexus-os", "heyduck", "fazluiz3d-ecosystem", "belentani-forge"]
 
-# Proveedores de IA aprobados (vía variables de entorno unificadas).
+# === AI PROVIDERS ===
 ai_providers:
-  approved:
-    - Alibaba/Qwen
-    - OpenRouter
-    - Groq
-    - DeepSeek
-    - NVIDIA NIM
+  approved: ["Alibaba/Qwen", "OpenRouter", "Groq", "DeepSeek", "NVIDIA NIM"]
   env_vars:
-    - NVIDIA_NIM_API_KEY
-    - OPENROUTER_API_KEY
-    - GROQ_API_KEY
-    - GEMINI_API_KEY
+    - "NVIDIA_NIM_API_KEY"
+    - "OPENROUTER_API_KEY"
+    - "GROQ_API_KEY"
+    - "GEMINI_API_KEY"
+  forbid_hardcoded_endpoints: true
 
-# Estructura modular: evitar archivos HTML/JS únicos; usar ES6 modules o React/Next.js.
+# === STRUCTURE ===
 structure:
   prefer_modular: true
-  allowed_frameworks:
-    - React
-    - Next.js
-    - Vanilla ES6 modules
+  allowed_frameworks: ["React", "Next.js", "Vanilla ES6 modules", "Three.js", "GSAP"]
   forbid_single_file_html_js: true
+  max_file_lines: 3000
 
-# Seguridad: escaneo de secretos con gitleaks, ningún secreto en texto plano.
+# === SECURITY ===
 security:
-  secrets_scan_tool: gitleaks
+  secrets_scan_tool: "gitleaks"
   no_plaintext_secrets: true
-  env_file_patterns:
-    - ".env*"
-    - "secrets/**"
-    - "*.pem"
-    - "id_rsa*"
+  env_file_patterns: [".env*", "secrets/**", "*.pem", "id_rsa*", "id_ed25519*"]
+  allow_secrets_in: ["*.example", "*.sample", "*.template"]
+  rotate_exposed_keys: true
 
-# Lenguaje de documentación: Português > Español > English (+ Català).
+# === DOCS ===
 docs:
-  language_hierarchy:
-    - Português
-    - Español
-    - English
-    - Català
+  language_hierarchy: ["Português", "Español", "English", "Català"]
+  require_readme: true
+  require_agents_md: true
+  require_changelog: true
+
+# === BUILD / VERIFY ===
+build_verify:
+  verify_build: true
+  verify_typecheck: true
+  verify_lint: true
+  verify_tests: true
+  verify_gitleaks: true
+  verify_accessibility: true
+  verify_performance: true
+  deploy_targets: ["Vercel", "Cloudflare Pages", "GitHub Pages", "Railway", "Fly.io"]
+  no_duplicate_projects: true
+  verify_canonical_project: true
+
+# === PERFORMANCE ===
+performance:
+  lcp_target_ms: 2500
+  inp_target_ms: 200
+  cls_target: 0.1
+  budgets:
+    js_kb: 200
+    css_kb: 50
+    total_kb: 500
+  webgl:
+    max_draw_calls: 100
+    max_triangles: 150000
+    texture_max_kb: 2048
+    ktx2_required: true
