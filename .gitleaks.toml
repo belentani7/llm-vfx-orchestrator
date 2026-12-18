@@ -1,50 +1,10 @@
-# gitleaks.toml — Configuración estándar BELENTANI/NOIACORE
-# Copiar a la raíz de cada repositorio: REPO_ROOT/.gitleaks.toml
-
+# BELENTANI / NOIACORE — secret scanning
+# Extend the built-in rules; do not globally exempt document or configuration types.
 title = "BELENTANI Standard Gitleaks Config"
-disable = false
 
-[allowlist]
-description = "Allowlisted paths and patterns for BELENTANI repos"
-paths = [
-  '.*\.md$',              # Documentation
-  '.*\.txt$',             # Text files (lyrics, notes)
-  '.*\.json$',            # Config files (but not .env.json)
-  'package.*\.json$',     # Package manifests
-  'pnpm-lock\.yaml$',     # Lock files
-  'yarn\.lock$',
-  'uv\.lock$',
-  'Cargo\.lock$',
-  '.*\.lock$',
-  'dist/.*',
-  'build/.*',
-  '\.next/.*',
-  'out/.*',
-  'coverage/.*',
-  'node_modules/.*',
-  '\.vercel/.*',
-  '.*\.min\.js$',
-  '.*\.min\.css$',
-  '\.gitleaks\.toml$',    # Gitleaks config (contains rule patterns)
-]
-commits = []  # Add specific commit SHAs if needed
-stopwords = [
-  "example",
-  "sample",
-  "template",
-  "test",
-  "mock",
-  "fake",
-  "dummy",
-  "placeholder",
-  "your_key_here",
-  "your_token_here",
-  "CHANGE_ME",
-  "REPLACE_ME",
-  "INSERT_KEY",
-]
+[extend]
+useDefault = true
 
-# Custom rules for BELENTANI-specific patterns
 [[rules]]
 id = "belentani-vercel-oidc"
 description = "Vercel OIDC JWT tokens"
@@ -67,18 +27,15 @@ tags = ["internal", "api-key", "belentani"]
 entropy = 3.0
 
 [[rules]]
-id = "generic-jwt"
+id = "belentani-generic-jwt"
 description = "Generic JWT tokens (HS256/RS256)"
 regex = '''eyJ[A-Za-z0-9_-]*\.eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]*'''
 tags = ["jwt", "token"]
 entropy = 4.5
 
 [[rules]]
-id = "generic-api-key"
+id = "belentani-generic-api-key"
 description = "Generic API key patterns"
 regex = '''(?i)(api[_-]?key|apikey|secret[_-]?key|access[_-]?token)['"\s:=]+[A-Za-z0-9_\-]{20,}'''
 tags = ["api-key", "secret"]
 entropy = 4.0
-
-# Standard rules (included by default in gitleaks)
-# No need to redefine: aws, azure, github, gitlab, npm, pypi, slack, etc.
