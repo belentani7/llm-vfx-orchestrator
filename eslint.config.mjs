@@ -41,6 +41,14 @@ export default tseslint.config(
     },
   },
   {
+    files: ["src/**/*.mjs", "genesis/**/*.mjs"],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "module",
+      globals: globals.browser,
+    },
+  },
+  {
     files: ["scripts/**/*.mjs", "data/**/*.mjs"],
     languageOptions: {
       ecmaVersion: 2022,
