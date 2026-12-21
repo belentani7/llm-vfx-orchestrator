@@ -7,7 +7,8 @@ import json
 import logging
 import time
 import uuid
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Iterable
+from copy import deepcopy
 from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlencode
@@ -107,6 +108,36 @@ def validate_workflow(workflow: Any) -> dict[str, Any]:
             if slot < 0:
                 raise ComfyUIError(f"node {node_id} input {name!r} has negative output slot")
     return workflow
+
+
+def retain_output_dependencies(workflow: dict[str, Any], output_ids: Iterable[str]) -> dict[str, Any]:
+    """Return a detached subgraph for explicitly chosen outputs, preserving all node IDs.
+
+    This offline operation does not infer outputs, queue renders or change the input.
+    All explicitly selected roots and their transitive dependencies are retained.
+    Unknown custom-node semantics must be reviewed before using the exported graph.
+    """
+    validate_workflow(workflow)
+    if any(not isinstance(node_id, str) for node_id in workflow):
+        raise ComfyUIError("workflow node IDs must be strings")
+    roots = list(dict.fromkeys(output_ids))
+    if not roots:
+        raise ComfyUIError("at least one explicit output node is required")
+    if any(root not in workflow for root in roots):
+        raise ComfyUIError("selected output node does not exist")
+    reachable: set[str] = set()
+    pending = roots[:]
+    while pending:
+        node_id = pending.pop()
+        if node_id in reachable:
+            continue
+        reachable.add(node_id)
+        for value in workflow[node_id].get("inputs", {}).values():
+            if (isinstance(value, list) and len(value) == 2
+                    and isinstance(value[0], str) and type(value[1]) is int):
+                pending.append(value[0])
+    result = {key: deepcopy(node) for key, node in workflow.items() if key in reachable}
+    return validate_workflow(result)
 
 
 class ComfyUIClient:
