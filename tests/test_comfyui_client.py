@@ -65,6 +65,36 @@ class TestValidation:
     def test_accepts_valid(self):
         assert validate_workflow(WORKFLOW) is WORKFLOW
 
+    def test_accepts_existing_link_and_literal_array(self):
+        graph = {
+            "1": {"class_type": "Source", "inputs": {}},
+            "2": {"class_type": "Output", "inputs": {"image": ["1", 0], "size": [512, 512]}},
+        }
+        assert validate_workflow(graph) is graph
+
+    @pytest.mark.parametrize("link", [["missing", 0], ["1", -1]])
+    def test_rejects_broken_links(self, link):
+        graph = {
+            "1": {"class_type": "Source", "inputs": {}},
+            "2": {"class_type": "Output", "inputs": {"image": link}},
+        }
+        with pytest.raises(ComfyUIError, match="missing node|negative output slot"):
+            validate_workflow(graph)
+
+    @pytest.mark.asyncio
+    async def test_invalid_link_never_reaches_render_server(self):
+        def handler(request):
+            pytest.fail("Invalid graph must be rejected before the HTTP request")
+
+        client = make_client(handler)
+        try:
+            with pytest.raises(ComfyUIError, match="missing node"):
+                await client.queue_prompt({
+                    "2": {"class_type": "Output", "inputs": {"image": ["missing", 0]}}
+                })
+        finally:
+            await client.close()
+
 
 class TestHttpEndpoints:
     @pytest.mark.asyncio
