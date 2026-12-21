@@ -11,7 +11,7 @@ from typing import Any
 import click
 
 from . import __version__
-from .comfyui_client import ComfyUIClient
+from .comfyui_client import ComfyUIClient, ComfyUIError, retain_output_dependencies
 from .config import PipelineConfig
 from .pipeline import VFPPipeline
 from .template import available_templates, load_template
@@ -365,6 +365,20 @@ def doctor(
         click.echo(f"Templates {', '.join(report['templates']) or 'none'}")
     if not comfy_ok or not providers:
         raise SystemExit(1)
+
+
+@main.command("prune")
+@click.argument("workflow", type=click.Path(exists=True, dir_okay=False, path_type=Path))
+@click.option("--output-node", "output_nodes", multiple=True, required=True,
+              help="Explicit output node ID; repeat to retain multiple outputs.")
+def prune(workflow: Path, output_nodes: tuple[str, ...]) -> None:
+    """Export a selected output subgraph to stdout, without rendering or modifying files."""
+    try:
+        graph = json.loads(workflow.read_text(encoding="utf-8"))
+        reduced = retain_output_dependencies(graph, output_nodes)
+    except (OSError, ValueError, ComfyUIError) as exc:
+        raise click.ClickException(str(exc)) from exc
+    click.echo(json.dumps(reduced, indent=2, ensure_ascii=False))
 
 
 @main.command("templates")
