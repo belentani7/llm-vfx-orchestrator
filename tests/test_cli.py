@@ -104,6 +104,36 @@ class TestGroup:
             assert command in result.output
 
 
+class TestPrune:
+    def test_retains_transitive_dependencies_and_shared_sources(self, runner, tmp_path):
+        graph = {
+            "1": {"class_type": "Source", "inputs": {}},
+            "2": {"class_type": "Transform", "inputs": {"image": ["1", 0]}},
+            "3": {"class_type": "SaveImage", "inputs": {"image": ["2", 0]}},
+            "4": {"class_type": "PreviewImage", "inputs": {"image": ["1", 0]}},
+            "5": {"class_type": "Unused", "inputs": {}},
+        }
+        path = tmp_path / "workflow.json"
+        original = json.dumps(graph)
+        path.write_text(original, encoding="utf-8")
+        result = runner.invoke(cli.main, ["prune", str(path), "--output-node", "3"])
+        assert result.exit_code == 0, result.output
+        assert json.loads(result.output) == {k: graph[k] for k in ("1", "2", "3")}
+        assert path.read_text(encoding="utf-8") == original
+        multiple = runner.invoke(cli.main, ["prune", str(path), "--output-node", "3",
+                                           "--output-node", "4"])
+        assert multiple.exit_code == 0, multiple.output
+        assert json.loads(multiple.output) == {k: graph[k] for k in ("1", "2", "3", "4")}
+
+    def test_missing_root_is_rejected(self, runner, tmp_path):
+        path = tmp_path / "workflow.json"
+        path.write_text(json.dumps({"1": {"class_type": "Source", "inputs": {}}}),
+                        encoding="utf-8")
+        result = runner.invoke(cli.main, ["prune", str(path), "--output-node", "missing"])
+        assert result.exit_code != 0
+        assert "does not exist" in result.output
+
+
 class TestRun:
     def test_requires_input(self, runner):
         result = runner.invoke(cli.main, ["run"])
