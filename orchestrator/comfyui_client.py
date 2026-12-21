@@ -90,6 +90,22 @@ def validate_workflow(workflow: Any) -> dict[str, Any]:
             raise ComfyUIError(f"node {node_id} is missing 'class_type'")
         if not isinstance(node.get("inputs", {}), dict):
             raise ComfyUIError(f"node {node_id} has non-object 'inputs'")
+    # ComfyUI API links use [string node ID, integer output slot].
+    # Do not reinterpret other literal arrays as links.
+    node_ids = {str(node_id) for node_id in workflow}
+    for node_id, node in workflow.items():
+        for name, value in node.get("inputs", {}).items():
+            if not (isinstance(value, list) and len(value) == 2):
+                continue
+            source, slot = value
+            if not isinstance(source, str) or type(slot) is not int:
+                continue
+            if source not in node_ids:
+                raise ComfyUIError(
+                    f"node {node_id} input {name!r} references missing node {source!r}"
+                )
+            if slot < 0:
+                raise ComfyUIError(f"node {node_id} input {name!r} has negative output slot")
     return workflow
 
 
