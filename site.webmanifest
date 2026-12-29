@@ -1,0 +1,11 @@
+{
+  "name": "Llm Vfx Orchestrator",
+  "short_name": "LlmVfxOrches",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "lang": "es",
+  "icons": []
+}
