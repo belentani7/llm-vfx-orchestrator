@@ -20,7 +20,7 @@ repos:
         args: ['--maxkb=5000']
       - id: check-case-conflict
       - id: check-symlinks
-      - id: destroyered-data
+      - id: destroyed-symlinks
       - id: mixed-line-ending
         args: ['--fix=lf']
 
@@ -72,7 +72,8 @@ repos:
     hooks:
       - id: prettier
         name: prettier format
-        types_or: [javascript, typescript, tsx, jsx, json, yaml, yml, toml, markdown, css, scss, html, vue, svelte]
+        types: [file]
+        files: '\.(?:[cm]?js|jsx|[cm]?ts|tsx|json|ya?ml|toml|md|markdown|css|scss|html|vue|svelte)$'
         exclude: ^(.*\.(lock|min\.js|bundle\.js))$
         args: [--write]
 
@@ -82,7 +83,7 @@ repos:
         name: eslint
         entry: pnpm lint
         language: system
-        types: [javascript, typescript, tsx, jsx]
+        types_or: [javascript, ts, tsx, jsx]
         require_serial: true
         pass_filenames: false
         always_run: true
@@ -92,7 +93,7 @@ repos:
         name: typescript type check
         entry: pnpm typecheck
         language: system
-        types: [typescript, tsx]
+        types_or: [ts, tsx]
         require_serial: true
         pass_filenames: false
         always_run: true
@@ -113,7 +114,7 @@ repos:
   # Shell / PowerShell
   # ─────────────────────────────────────────────────────────────────────────────
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.10.0
+    rev: v0.10.0.1
     hooks:
       - id: shellcheck
         name: shellcheck
@@ -161,7 +162,7 @@ repos:
         name: npm audit (Node deps)
         entry: npm audit --audit-level=high
         language: system
-        types: [javascript, typescript]
+        types_or: [javascript, ts]
         require_serial: true
         pass_filenames: false
         always_run: false  # Solo en CI
