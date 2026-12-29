@@ -59,6 +59,7 @@ def test_invalid_unicode_metadata_fails_without_creating_corrupt_record(tmp_path
 
 def test_workflow_limit_uses_actual_utf8_and_matching_disk_format(tmp_path, monkeypatch):
     import json
+
     import orchestrator.store as store_module
 
     workflow = {"3": {"inputs": {"prompt": "🎬" * 10}}}
