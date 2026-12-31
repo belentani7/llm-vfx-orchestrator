@@ -1,8 +1,59 @@
-BELENTANI — ALL RIGHTS RESERVED
-Copyright (c) 2026 Pedro Marcos Santos Belentani (BELENTANI).
+PROPRIETARY SOFTWARE LICENSE
+Copyright (c) 2026 Pedro Belentani. All rights reserved.
 
-Public access to the published artistic experience is permitted solely for personal viewing, listening and interaction through its intended interface, including technical copies necessary for that access.
+THIS SOFTWARE AND ALL ASSOCIATED SOURCE CODE, DOCUMENTATION, DESIGNS, DATA,
+MODELS AND ASSETS (THE "WORK") ARE THE EXCLUSIVE PROPERTY OF THE COPYRIGHT
+HOLDER.
 
-No further license is granted in BELENTANI's original material, including source code, audiovisual works, music, graphics, shaders, narratives, designs and documentation. Reproduction, extraction, modification, redistribution, republication, sublicensing, commercial exploitation, automated scraping, and use for text and data mining or AI training are not authorized, except where applicable law permits them. Rights are expressly reserved for purposes of Article 4(3) of Directive (EU) 2019/790 where applicable.
+NO LICENSE IS GRANTED. Access to this repository does not confer any right
+whatsoever, whether express or implied, including by estoppel, exhaustion or
+implication.
 
-This notice applies only to material for which BELENTANI holds the necessary rights. Third-party components retain their applicable licenses and notices. This notice does not revoke or restrict licenses already validly granted for earlier material, rights under platform terms, or mandatory legal exceptions. For any additional permission, obtain express written authorization from the rights holder.
+1. PROHIBITED USES
+   You may NOT, without a prior written license signed by the copyright holder:
+   a. use, run, host, publish or commercially exploit the Work, in whole or in
+      part, for any purpose;
+   b. copy, download, mirror, scrape or clone the Work, including through
+      automated agents, crawlers, mirrors or datasets;
+   c. create derivative works, forks, ports, translations, adaptations or
+      reimplementations;
+   d. distribute, sublicense, rent, lease, sell or otherwise make the Work
+      available to any third party;
+   e. deploy or operate the Work, or any derivative, on any hosting platform,
+      including Vercel, Netlify, Cloudflare, AWS, Azure, GitHub Pages or any
+      equivalent service;
+   f. use the Work, or any output derived from it, to train, fine-tune,
+      evaluate or distill machine-learning models;
+   g. remove, obscure or alter this notice or any copyright, attribution or
+      proprietary legend.
+
+2. NO TRADEMARK OR BRAND RIGHTS
+   The names BELENTANI, NOIACORE, BLUESAIL, COSTA BRAVA SAILING, JUDAS ERA,
+   OMEGA, MANOS ABIERTAS, SECURE-T and their logos are unregistered or
+   registered trademarks of the copyright holder. No right to use them is
+   granted.
+
+3. THIRD-PARTY COMPONENTS
+   Dependencies fetched from public package registries remain under their own
+   licenses. This license covers only the original code of the Work.
+
+4. NO WARRANTY
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+5. LIMITATION OF LIABILITY
+   IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
+   OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+   ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OF THE WORK.
+
+6. ENFORCEMENT
+   Unauthorized use is an infringement of copyright and of the applicable
+   national and EU legislation (including Directive 2001/29/EC and, where
+   applicable, the Spanish Royal Legislative Decree 1/1996). The copyright
+   holder will pursue every available civil and criminal remedy and will file
+   takedown notices with any hosting provider that serves an unauthorized copy.
+
+7. LICENSING ENQUIRIES
+   Written licensing requests: belentani7 (GitHub) — a separate commercial
+   agreement is required and is granted only by explicit signed contract.
